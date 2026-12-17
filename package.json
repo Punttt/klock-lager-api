@@ -1,0 +1,19 @@
+{
+  "name": "klock-lager-api",
+  "version": "1.0.0",
+  "description": "REST-API för lagerhantering i en urbutik",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch --env-file=.env server.js",
+    "start": "node --env-file=.env server.js"
+  },
+  "keywords": [],
+  "author": "Pontus Johansson",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "fastify": "^5.12.10",
+    "mysql2": "^3.27.0"
+  }
+}
