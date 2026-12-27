@@ -12,6 +12,9 @@ fastify.get('/', async () => {
   return { message: 'Klock-lager API fungerar!' };
 });
 
+// Registrera routes
+fastify.register(require('./routes/categoryRoutes'));
+
 // Starta servern
 const start = async () => {
   try {
