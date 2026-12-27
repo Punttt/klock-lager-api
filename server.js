@@ -4,12 +4,12 @@ const fastify = require('fastify')({ logger: true });
 // Tillåt anrop från frontend (CORS)
 fastify.register(require('@fastify/cors'), {
   origin: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE']
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
 });
 
 // Test-route
 fastify.get('/', async () => {
-  return { message: 'Watch API fungerar!' };
+  return { message: 'Klock-lager API fungerar!' };
 });
 
 // Starta servern
