@@ -14,6 +14,7 @@ fastify.get('/', async () => {
 
 // Registrera routes
 fastify.register(require('./routes/categoryRoutes'));
+fastify.register(require('./routes/productRoutes'));
 
 // Starta servern
 const start = async () => {
