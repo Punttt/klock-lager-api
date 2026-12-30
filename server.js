@@ -7,6 +7,9 @@ fastify.register(require('@fastify/cors'), {
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
 });
 
+// JWT för inloggning.
+fastify.register(require('@fastify/jwt'), { secret: process.env.JWT_SECRET });
+
 // Test-route
 fastify.get('/', async () => {
   return { message: 'Klock-lager API fungerar!' };
@@ -15,8 +18,6 @@ fastify.get('/', async () => {
 // Registrera routes
 fastify.register(require('./routes/categoryRoutes'));
 fastify.register(require('./routes/productRoutes'));
-
-fastify.register(require('@fastify/jwt'), { secret: process.env.JWT_SECRET });
 
 // Starta servern
 const start = async () => {
