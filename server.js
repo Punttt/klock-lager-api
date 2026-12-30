@@ -16,6 +16,8 @@ fastify.get('/', async () => {
 fastify.register(require('./routes/categoryRoutes'));
 fastify.register(require('./routes/productRoutes'));
 
+fastify.register(require('@fastify/jwt'), { secret: process.env.JWT_SECRET });
+
 // Starta servern
 const start = async () => {
   try {
