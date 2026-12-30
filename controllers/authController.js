@@ -12,7 +12,7 @@ async function register(request, reply) {
         return reply.code(409).send({ error: 'Användarnamnet är upptaget' });
     }
 
-    // Hasha lösenordet innan det sparas (10 = antal saltrundor)
+    // Hasha lösenordet innan det sparas
     const hashedPassword = await bcrypt.hash(password, 10);
     const id = await User.create(username, hashedPassword);
 
@@ -32,7 +32,7 @@ async function login(request, reply) {
         return reply.code(401).send({ error: 'Fel användarnamn eller lösenord' });
     }
 
-    // Skapa en JWT-token som gäller i 8 timmar (en arbetsdag)
+    // Skapa en JWT-token som gäller i 8 timmar
     const token = await reply.jwtSign({ id: user.id, username: user.username }, { expiresIn: '8h' });
 
     return { message: 'Inloggningen lyckades', token, username: user.username };
